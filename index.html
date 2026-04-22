@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Open Call 2026 — International Exhibition Programme</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --grey-light: #f5f5f3;
+      --grey-mid: #e8e8e4;
+      --grey-text: #888884;
+      --serif: 'EB Garamond', Georgia, serif;
+      --sans: 'DM Sans', Helvetica, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--sans);
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 48px;
+      background: rgba(255,255,255,0.95);
+      border-bottom: 0.5px solid var(--grey-mid);
+      backdrop-filter: blur(8px);
+    }
+    nav .logo {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+    }
+    nav .nav-cta {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 0.5px solid var(--black);
+      padding-bottom: 1px;
+      transition: opacity 0.2s;
+    }
+    nav .nav-cta:hover { opacity: 0.5; }
+
+    /* SECTIONS */
+    section { padding: 120px 0; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+    .container-narrow { max-width: 720px; margin: 0 auto; padding: 0 48px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 48px 80px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 120px;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(64px, 9vw, 128px);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+    }
+    .hero-sub {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-top: 0.5px solid var(--grey-mid);
+      padding-top: 28px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-programme {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: var(--grey-text);
+      text-transform: uppercase;
+    }
+    .hero-locations {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--grey-text);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 0.5px solid var(--grey-mid);
+      margin: 0;
+    }
+
+    /* INTRO LETTER */
+    .intro-letter {
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.4vw, 26px);
+      line-height: 1.75;
+      font-weight: 400;
+      color: var(--black);
+    }
+    .intro-letter .salutation {
+      display: block;
+      font-size: 13px;
+      font-family: var(--sans);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 32px;
+    }
+
+    /* PROGRAMME GRID */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-left: 0.5px solid var(--grey-mid);
+    }
+    .offer-item {
+      border-right: 0.5px solid var(--grey-mid);
+      padding: 40px 32px;
+    }
+    .offer-number {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--grey-text);
+      margin-bottom: 40px;
+      display: block;
+    }
+    .offer-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .offer-desc {
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--grey-text);
+    }
+
+    /* WINDOWS */
+    .windows-list { border-top: 0.5px solid var(--grey-mid); }
+    .window-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      align-items: baseline;
+      border-bottom: 0.5px solid var(--grey-mid);
+      padding: 28px 0;
+      gap: 40px;
+      transition: background 0.2s;
+    }
+    .window-row:hover { background: var(--grey-light); }
+    .window-num {
+      font-size: 11px;
+      color: var(--grey-text);
+      letter-spacing: 0.1em;
+    }
+    .window-period {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 400;
+    }
+    .window-locations {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--grey-text);
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* REQUIREMENTS */
+    .req-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 0.5px solid var(--grey-mid);
+      border-left: 0.5px solid var(--grey-mid);
+    }
+    .req-item {
+      border-right: 0.5px solid var(--grey-mid);
+      border-bottom: 0.5px solid var(--grey-mid);
+      padding: 36px 40px;
+    }
+    .req-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .req-title {
+      font-family: var(--serif);
+      font-size: 21px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .req-detail {
+      font-size: 13px;
+      color: var(--grey-text);
+      line-height: 1.7;
+    }
+
+    /* COMMITMENT */
+    .commitment-inner {
+      background: var(--black);
+      color: var(--white);
+      padding: 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .commitment-heading {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .commitment-heading em { font-style: italic; }
+    .commitment-text {
+      font-size: 15px;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.6);
+    }
+    .commitment-text strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* CTA */
+    .cta-section {
+      text-align: center;
+      padding: 160px 48px;
+    }
+    .cta-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+      margin-bottom: 32px;
+    }
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 56px;
+    }
+    .cta-title em { font-style: italic; }
+    .cta-btn {
+      display: inline-block;
+      padding: 18px 48px;
+      border: 0.5px solid var(--black);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      transition: background 0.25s, color 0.25s;
+    }
+    .cta-btn:hover {
+      background: var(--black);
+      color: var(--white);
+    }
+    .cta-note {
+      margin-top: 28px;
+      font-size: 12px;
+      color: var(--grey-text);
+      letter-spacing: 0.04em;
+    }
+
+    /* SECTION LABELS */
+    .section-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 64px;
+      border-bottom: 0.5px solid var(--grey-mid);
+      padding-bottom: 20px;
+    }
+    .section-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--grey-text);
+    }
+    .section-count {
+      font-size: 11px;
+      color: var(--grey-mid);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--grey-mid);
+      padding: 32px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    footer p {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--grey-text);
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 18px 24px; }
+      .hero { padding: 120px 24px 60px; }
+      .container, .container-narrow { padding: 0 24px; }
+      .hero-title { font-size: 52px; }
+      .hero-sub { flex-direction: column; gap: 16px; }
+      .hero-locations { text-align: left; }
+      .offers-grid { grid-template-columns: 1fr 1fr; }
+      .window-row { grid-template-columns: 40px 1fr; }
+      .window-locations { display: none; }
+      .req-grid { grid-template-columns: 1fr; }
+      .commitment-inner { grid-template-columns: 1fr; padding: 48px 32px; gap: 40px; }
+      .cta-section { padding: 100px 24px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; }
+    }
+    @media (max-width: 520px) {
+      .offers-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="logo" href="#">Open Call — 2026</a>
+    <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSezXBNLmNWyIFw62CsFjD7yWN6UDCQX7xr3Kk3FBmJgvF3T-Q/viewform?usp=header" target="_blank">Submit Proposal</a>
+  </nav>
+
+  <!-- HERO -->
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="hero">
+      <p class="hero-eyebrow">International Exhibition Programme</p>
+      <h1 class="hero-title">A Call for<br><em>New Voices</em></h1>
+      <div class="hero-sub">
+        <span class="hero-programme">2026 — All Disciplines</span>
+        <div class="hero-locations">
+          New York · Paris · Hong Kong<br>
+          Seoul · Tokyo · Los Angeles · London
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- INTRO LETTER -->
+  <section>
+    <div class="container-narrow">
+      <p class="intro-letter">
+        <span class="salutation">Dear Artist,</span>
+        We believe that the most urgent conversations in contemporary art are not yet happening in the spaces where they should be. This programme exists to change that — to create room for work that is singular, rigorous, and uncompromised.<br><br>
+        In 2026, we open our international network to artists at every stage of their practice. Whether you have shown extensively or are presenting for the first time on an international stage, what matters is the quality and conviction of your work.<br><br>
+        This is not a competition. It is an invitation.
+      </p>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- WHAT THE PROGRAMME OFFERS -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-title">What the programme offers</span>
+        <span class="section-count">04</span>
+      </div>
+      <div class="offers-grid">
+        <div class="offer-item">
+          <span class="offer-number">01</span>
+          <h3 class="offer-title">Exhibition<br>Access</h3>
+          <p class="offer-desc">Physical presence in curated group exhibitions across our global network of partner venues and gallery spaces.</p>
+        </div>
+        <div class="offer-item">
+          <span class="offer-number">02</span>
+          <h3 class="offer-title">Curatorial<br>Dialogue</h3>
+          <p class="offer-desc">Direct engagement with our curatorial team. A conversation about your work, your intentions, your trajectory.</p>
+        </div>
+        <div class="offer-item">
+          <span class="offer-number">03</span>
+          <h3 class="offer-title">Global<br>Visibility</h3>
+          <p class="offer-desc">Exposure to collectors, institutions, and audiences across seven cities on four continents.</p>
+        </div>
+        <div class="offer-item">
+          <span class="offer-number">04</span>
+          <h3 class="offer-title">Personal<br>Feedback</h3>
+          <p class="offer-desc">Every submission receives a written response. We consider this a professional and ethical obligation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- PROGRAMME WINDOWS -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-title">Programme windows</span>
+        <span class="section-count">04</span>
+      </div>
+      <div class="windows-list">
+        <div class="window-row">
+          <span class="window-num">I</span>
+          <span class="window-period">Mar — May 2026</span>
+          <span class="window-locations">All locations</span>
+        </div>
+        <div class="window-row">
+          <span class="window-num">II</span>
+          <span class="window-period">Jun — Aug 2026</span>
+          <span class="window-locations">All locations</span>
+        </div>
+        <div class="window-row">
+          <span class="window-num">III</span>
+          <span class="window-period">Sep — Nov 2026</span>
+          <span class="window-locations">Selected locations</span>
+        </div>
+        <div class="window-row">
+          <span class="window-num">IV</span>
+          <span class="window-period">Dec — Feb 2027</span>
+          <span class="window-locations">Paris · Los Angeles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider"/>
+
+  <!-- SUBMISSION REQUIREMENTS -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-title">Submission requirements</span>
+        <span class="section-count">04</span>
+      </div>
+      <div class="req-grid">
+        <div class="req-item">
+          <span class="req-label">Document 01</span>
+          <h4 class="req-title">Artist Statement</h4>
+          <p class="req-detail">A written account of your practice, influences, and current direction. Maximum 500 words. Plain language preferred over jargon.</p>
+        </div>
+        <div class="req-item">
+          <span class="req-label">Document 02</span>
+          <h4 class="req-title">Portfolio</h4>
+          <p class="req-detail">Between 10 and 20 works. High resolution images with titles, dimensions, medium, and year. Recent work prioritised.</p>
+        </div>
+        <div class="req-item">
+          <span class="req-label">Document 03</span>
+          <h4 class="req-title">Exhibition Proposal</h4>
+          <p class="req-detail">A brief description of what you would present and how. Spatial thinking and contextual awareness are welcome.</p>
+        </div>
+        <div class="req-item">
+          <span class="req-label">Document 04</span>
+          <h4 class="req-title">Exhibition History</h4>
+          <p class="req-detail">A chronological list of past exhibitions, residencies, and relevant professional experience. No formal CV required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITMENT -->
+  <section style="padding: 0;">
+    <div class="container" style="padding-left:48px; padding-right:48px;">
+      <div class="commitment-inner">
+        <h2 class="commitment-heading">Every artist<br>deserves a<br><em>considered reply.</em></h2>
+        <div>
+          <p class="commitment-text">
+            We review every submission with the same care, regardless of career stage or origin. <strong>All applicants receive written feedback.</strong> Artists selected for exhibition are contacted within <strong>three weeks</strong> of submission.<br><br>
+            We do not operate a rejection without response policy. If you submit, you will hear from us.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <p class="cta-label">Open now — 2026</p>
+    <h2 class="cta-title">Ready to<br><em>submit?</em></h2>
+    <a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSezXBNLmNWyIFw62CsFjD7yWN6UDCQX7xr3Kk3FBmJgvF3T-Q/viewform?usp=header" target="_blank">Submit Your Proposal</a>
+    <p class="cta-note">Submissions accepted on a rolling basis across all four windows.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>International Exhibition Programme 2026</p>
+    <p>All enquiries — programme@gallery.com</p>
+  </footer>
+
+</body>
+</html>
